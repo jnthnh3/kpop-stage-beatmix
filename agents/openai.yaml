@@ -1,0 +1,4 @@
+interface:
+  display_name: "K-pop 舞台混剪与原速卡点"
+  short_description: "按舞步精配换装，校准重拍、跟拍、景别与片尾，再验收高清及手机版本"
+  default_prompt: "用 $kpop-stage-beatmix 完成这次舞台混剪，保持自然舞速，让动作、换装和重拍接稳，检查画质和片尾后交付。"
