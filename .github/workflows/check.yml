@@ -59,4 +59,3 @@ jobs:
           "$py" -m pip check
           "$py" -m unittest discover -s tests -v
           "$py" scripts/selftest.py --media .
-          "$py" beatmix.py check examples/edit.json

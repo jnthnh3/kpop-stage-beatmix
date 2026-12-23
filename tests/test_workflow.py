@@ -120,6 +120,10 @@ class Workflow(unittest.TestCase):
             self.call("doctor")
             self.call("demo","--out","demo-output")
             first=self.work/"demo-output"
+            example=self.work/"examples"/"edit.json"
+            example.parent.mkdir()
+            example.write_bytes((ROOT/"examples"/"edit.json").read_bytes())
+            self.call("check",example)
             plan=first/"edit.json"
             edit=json.loads(plan.read_text(encoding="utf-8"))
             self.assertEqual(edit["clips"][1]["shape"],"sweep")
