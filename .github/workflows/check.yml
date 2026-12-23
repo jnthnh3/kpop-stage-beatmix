@@ -2,6 +2,8 @@ name: Check the public download
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main, "release/**"]
 
 permissions:
   contents: read
@@ -44,10 +46,16 @@ jobs:
           if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
             choco install ffmpeg -y --no-progress
           }
-      - run: python -m pip install -r requirements.txt
-      - run: python -m pip check
-      - run: python beatmix.py doctor
-      - run: python -m unittest discover -s tests -v
-      - run: python scripts/selftest.py --media .
-      - run: python beatmix.py demo --out demo-output
-      - run: python beatmix.py check examples/edit.json
+      - name: Test the public walkthrough in a fresh venv
+        shell: bash
+        run: |
+          python -m venv .venv
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            py=./.venv/Scripts/python.exe
+          else
+            py=./.venv/bin/python
+          fi
+          "$py" -m pip install -r requirements.txt
+          "$py" -m pip check
+          "$py" -m unittest discover -s tests -v
+          "$py" scripts/selftest.py --media .

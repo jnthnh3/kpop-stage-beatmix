@@ -29,7 +29,23 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe beatmix.py demo --out demo-output
 ```
 
-Open `demo-output/master.mp4`. The six-second example generates local test videos, mask tracks and a stereo score. No footage, API keys or model weights are needed. Edit `demo-output/edit.json` to try another effect, then run `python beatmix.py render demo-output/edit.json --out second-take`. Always choose a new destination.
+Open `demo-output/master.mp4`. The six-second example generates local test videos, mask tracks and a stereo score. No footage, API keys or model weights are needed. For a second take, change `"shape": "sweep"` to `"shape": "round"` in the second clip of `demo-output/edit.json`. Check the plan, then render into a new folder.
+
+**macOS / Linux** (with the venv activated)
+
+```bash
+python beatmix.py check demo-output/edit.json
+python beatmix.py render demo-output/edit.json --out second-take
+```
+
+**Windows PowerShell** (no activation required)
+
+```powershell
+.\.venv\Scripts\python.exe beatmix.py check demo-output/edit.json
+.\.venv\Scripts\python.exe beatmix.py render demo-output/edit.json --out second-take
+```
+
+Compare `second-take/master.mp4` with the original, and check `second-take/report.json`. Always use a new output folder. On Windows, keep using `.\.venv\Scripts\python.exe` in place of `python` in all commands below.
 
 ## Cut your own clips
 
