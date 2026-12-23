@@ -50,14 +50,23 @@ Windows 后面的命令也用 `.\.venv\Scripts\python.exe` 替代 `python`。如
 | `phone.zip` | 解压得到可本地分享的 `video.mp4` |
 | `report.json`、`trace.csv` | 检查音画时间、鼓头、黑场和实际取帧 |
 
-可以打开 `demo-output/edit.json`，把第二个镜头的 `"shape": "sweep"` 改成 `"shape": "round"`。如果想试早两帧入画，把该段 `first` 从 12 改为 10。再运行下面两条命令。
+可以打开 `demo-output/edit.json`，把第二个镜头的 `"shape": "sweep"` 改成 `"shape": "round"`。如果想试早两帧入画，把该段 `first` 从 12 改为 10。再按平台运行下面两条命令。
+
+**macOS / Linux**（已激活虚拟环境）
 
 ```bash
 python beatmix.py check demo-output/edit.json
 python beatmix.py render demo-output/edit.json --out revised
 ```
 
-每次请用新的输出目录，便于比较。真实片段的帧率和分辨率由素材及剪辑表决定。
+**Windows PowerShell** 不需要激活环境，直接用：
+
+```powershell
+.\.venv\Scripts\python.exe beatmix.py check demo-output/edit.json
+.\.venv\Scripts\python.exe beatmix.py render demo-output/edit.json --out revised
+```
+
+对比 `revised/master.mp4` 和第一版，并查看 `revised/report.json`。每次用新的输出目录。真实片段的帧率和分辨率由素材及剪辑表决定。
 
 ## 3 · 换自己的素材
 

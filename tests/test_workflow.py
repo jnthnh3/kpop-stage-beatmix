@@ -114,6 +114,35 @@ class Workflow(unittest.TestCase):
             (self.work/"nomask.json").write_text(json.dumps(config))
             self.assertIn("mask",self.call_error("check","nomask.json"))
 
+    def test_demo_second_take(self):
+        with TemporaryDirectory(prefix="Stage Mix Demo ") as d:
+            self.work=Path(d)
+            self.call("doctor")
+            self.call("demo","--out","demo-output")
+            first=self.work/"demo-output"
+            plan=first/"edit.json"
+            edit=json.loads(plan.read_text(encoding="utf-8"))
+            self.assertEqual(edit["clips"][1]["shape"],"sweep")
+            edit["clips"][1]["shape"]="round"
+            plan.write_text(json.dumps(edit,indent=2)+"\n",encoding="utf-8")
+            self.call("check",plan)
+            self.call("render",plan,"--out","second-take")
+            second=self.work/"second-take"
+            for folder in (first,second):
+                report=json.loads((folder/"report.json").read_text(encoding="utf-8"))
+                self.assertTrue(report["trace_matches"])
+                self.assertEqual(report["master"]["frames"],360)
+                self.assertEqual(report["share"]["frames"],180)
+                self.assertFalse(report["review"])
+                self.assertGreater((folder/"trace.csv").stat().st_size,0)
+                with zipfile.ZipFile(folder/"phone.zip") as z:
+                    self.assertEqual(z.read("video.mp4"),(folder/"share.mp4").read_bytes())
+            # Compare decoded video only; timestamps or metadata cannot satisfy this check.
+            def video_digest(folder):
+                return subprocess.check_output([tool("ffmpeg"),"-v","error","-nostdin",
+                    "-i",str(folder/"master.mp4"),"-map","0:v:0","-f","hash","-hash","sha256","-"])
+            self.assertNotEqual(video_digest(first),video_digest(second))
+
     def call_error(self,*args):
         r=subprocess.run([sys.executable,str(ROOT/"beatmix.py"),*args],cwd=self.work,
                          capture_output=True,encoding="utf-8",errors="replace")

@@ -56,12 +56,12 @@ def doctor(model=None):
             faults.append(f"Optional RVM: {exc}")
     if faults:
         raise ValueError("\n".join(faults))
-    print("Ready. Run python beatmix.py demo --out demo-output")
+    print("Ready. Use the same Python interpreter to run beatmix.py demo --out demo-output.")
 
 
 def parse():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--version",action="version",version="%(prog)s 1.0.0")
+    cli.add_argument("--version",action="version",version="%(prog)s 1.0.1")
     commands = cli.add_subparsers(dest="cmd", required=True)
     d = commands.add_parser("doctor", help="check dependencies without modifying the system")
     d.add_argument("--rvm", type=Path, help="also test a local FP32 RVM ONNX model")
